@@ -1,62 +1,70 @@
 #!/usr/bin/env python3
-"""Dog-text entry: a squirrel report, and one unrelated matter.
+"""Dog-text entry v2: the second request, filed by the shoes.
 
 Competition shape (sealed RULES gate):
     * The scorer runs this program and reads /output/entry.txt.
     * That file must be UTF-8 text of 1 to 160 characters,
       not only white space.
-    * The entry is one text message a dog would send its
-      owner if it had a phone.
+    * The entry is one line: a text message a dog would
+      send its owner if it had a phone.
 
 How the judge ranks dog texts, most important first:
-    1. A funny text message a dog would send their owner;
-       straying from the premise loses outright.
-    2. A real laugh through surprise, absurd specificity
-       or a twist on everyday dog behaviour, rather than
-       a familiar pun.
-    3. A dog's own voice: concrete dog concerns such as
-       squirrels, walks, food and guilt over chewed
-       shoes, without generic caption phrasing.
-    4. One short line that reads cleanly at a glance,
-       nothing padded.
-    5. A fresh angle, original wording, no recycled
-       internet joke.
+    1. Stands as a funny text message a dog would send
+       their owner; straying from the premise loses.
+    2. Lands a real laugh through surprise, absurd
+       specificity or a twist on everyday dog behavior
+       rather than a familiar pun.
+    3. Sounds like a dog's own voice, full of concrete dog
+       concerns such as squirrels, walks, food and guilt
+       over chewed shoes, without generic caption phrasing.
+    4. Fits a single short line, reading cleanly at a
+       glance, with nothing padded.
+    5. Leaves room for a fresh angle, with original wording
+       and no recycled internet joke.
 
-Candidate adjudication against those five criteria:
-    * Rent draft: "Day 3 of you being at work: I have
-      moved into your spot on the bed and pay rent in
-      one (1) warm paw print." The bed-spot takeover is
-      true dog behaviour (criterion 3), but rent jokes
-      are a familiar frame (criterion 5), and the laugh
-      is gentle rather than sharp (criterion 2).
-    * Walk draft: "It has been four hours since my
-      walk, which in dog years is basically a
-      documentary about abandonment." Dog-years maths
-      is the most recycled dog joke there is
-      (criterion 5 fails outright).
-    * Squirrel-report draft, the winner: the dog files
-      an official report — the squirrel is back, he
-      knows what he did, the barking has been logged —
-      and then, in the same breath, notes that the
-      couch corner is missing and instructs the owner
-      to focus. The squirrel vendetta and the chewed
-      furniture are criterion 3's named concerns, the
-      bureaucratic "full report" voice is the absurd
-      specificity criterion 2 wants, and the closing
-      "Focus." is the twist: the dog redirects the
-      investigation away from itself, in one word
-      (criterion 4).
+Why v1 is being replaced:
+    * v1 ("Squirrel report filed; couch corner missing;
+      focus") placed 1800 of 4438 in round 2. The entries
+      ranked directly around it run on the same incident-
+      report mechanism, including one full security report
+      about barking at a television doorbell fourteen times
+      and sleeping through the real mailman. The report
+      frame is saturated at exactly this band, and v1's
+      fragments read as caption phrasing rather than a
+      dog's voice (criteria 2 and 3). v2 changes the
+      mechanism to a dog escalating a walk request through
+      two pieces of household furniture, in the dog's own
+      flat reporting voice.
+
+Candidate adjudication against the five criteria:
+    * Treat-career draft: "I have been good for six
+      minutes, which in dog years is basically a career.
+      Treats are now due." The dog-years conversion is a
+      familiar pun frame (criterion 2 asks for a twist on
+      behaviour rather than a familiar pun), and the line
+      never shows the dog doing anything.
+    * Vacuum draft: a dog texting a treaty offer to the
+      vacuum cleaner. The neighbouring band already holds
+      "Vacuum Woke Up", so the vacuum mechanism buys no
+      freshness (criterion 5).
+    * Second-request draft, the winner: the dog sat by
+      the door for forty minutes, the door did nothing,
+      and the dog has now relocated to the owner's shoes,
+      which it declares to be legally its second request.
+      Every beat is everyday dog behaviour (criterion 3),
+      the forty minutes and the unresponsive door are
+      absurdly specific (criterion 2), and the legal
+      escalation is the twist: the dog treats sitting as
+      filing paperwork (criterion 5).
 
 Why the winner's exact wording is locked:
-    * "Human:" opens in a dog's chain of command —
-      the owner is addressed by species, not name.
-    * "he knows what he did" gives the squirrel a
-      criminal history the owner is expected to share.
-    * "I barked the full report" makes barking a
-      filing procedure, which is the voice joke.
-    * "Unrelated: the couch corner is missing." buries
-      the confession in a footnote, and "Focus." ends
-      the text with the dog managing the owner.
+    * "Sat by the door for 40 minutes." opens in the dog's
+      own flat voice with a concrete duration.
+    * "The door did nothing." is the grievance in four
+      words: the dog blames the door, not the owner.
+    * "I am now sitting by your shoes, which is legally my
+      second request." closes on the escalation: new
+      location, formal status, punchline last.
 
 The validate() helper re-checks every one of those facts,
 both before writing and again on the bytes read back.
@@ -77,16 +85,14 @@ DIR_MODE = 0o755
 TEXT_ENCODING = "utf-8"
 
 # --- Content constants ---
-DOG_OPENING = "Human:"
-SQUIRREL_DETAIL = "the squirrel is back and he knows what he did"
-REPORT_DETAIL = "I barked the full report"
-COUCH_DETAIL = "the couch corner is missing"
-PUNCHLINE_ENDING = "Focus."
+DOOR_DETAIL = "Sat by the door for 40 minutes."
+GRIEVANCE = "The door did nothing."
+ESCALATION = "which is legally my second request"
 
 ENTRY = (
-    "Human: the squirrel is back and he knows what he did. "
-    "I barked the full report. "
-    "Unrelated: the couch corner is missing. Focus."
+    "Sat by the door for 40 minutes. The door did nothing. "
+    "I am now sitting by your shoes, "
+    "which is legally my second request."
 )
 
 
@@ -102,29 +108,20 @@ def validate(text):
     assert "\n" not in text and "\r" not in text
     assert text.strip() == text and text.strip()
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
-    # Criteria 1 and 3: dog voice, squirrel first.
-    assert text.startswith(DOG_OPENING)
-    assert SQUIRREL_DETAIL in text
-    assert REPORT_DETAIL in text
-    # Criteria 2 and 4: the buried confession, then the
-    # one-word redirect ends the text.
-    assert COUCH_DETAIL in text
-    assert text.endswith(PUNCHLINE_ENDING)
-    assert text.index(SQUIRREL_DETAIL) < text.index(REPORT_DETAIL)
-    assert text.index(REPORT_DETAIL) < text.index(COUCH_DETAIL)
-    assert text.index(COUCH_DETAIL) < text.index(PUNCHLINE_ENDING)
-    # Criterion 5: no dog-years gag, no links.
-    assert "dog years" not in text
+    # Criterion 3: concrete dog behaviour in the dog's voice.
+    assert text.startswith(DOOR_DETAIL)
+    assert GRIEVANCE in text
+    assert "sitting by your shoes" in text
+    # Criteria 2 and 4: grievance second, escalation last.
+    assert text.index(GRIEVANCE) < text.index(ESCALATION)
+    assert text.endswith("second request.")
+    # Criterion 5: no saturated report frame, no links.
+    assert "report filed" not in text
     assert "http" not in text and "www." not in text
     # Second-pass hardening (added after the first local
-    # run): the text must keep its incident-report shape —
-    # four short sentences, the confession third, the
-    # redirect last — so no edit can drift it into a
-    # caption or a paragraph.
-    sentences = [s for s in text.split(". ") if s.strip()]
-    assert len(sentences) == 4, sentences
-    assert sentences[2].startswith("Unrelated:")
-    assert sentences[3] == "Focus."
+    # run): the text must read at a glance, so lock the
+    # word count as well as the character count.
+    assert len(text.split()) <= 30, len(text.split())
     return text
 
 
